@@ -1,0 +1,45 @@
+{% load i18n %}
+
+{% load common_tags %}
+
+<style>
+    .container-btn-secondary .btn {
+        margin-bottom: 5px;
+    }
+</style>
+
+<div class="text-center theme-no-results-block">
+    <div class="theme-no-results-icon" style="font-size: 150%;">
+        {% if no_results_icon %}
+            {{ no_results_icon.render }}
+        {% else %}
+            <i class="fa fa-times"></i>
+        {% endif %}
+    </div>
+
+    {% trans 'No results' as default_title %}
+    <h4 class="theme-no-results-title">{{ no_results_title|default:default_title }}</h4>
+    {% if no_results_text %}
+        <p class="small theme-no-results-text">{{ no_results_text }}</p>
+    {% endif %}
+
+    {% if no_results_main_link %}
+        <div class="theme-no-results-main-action">
+            {% with no_results_main_link as link %}
+            {% with 'btn btn-primary btn-sm theme-no-results-btn' as link_classes %}
+            {% include 'navigation/generic_subnavigation.html' %}
+            {% endwith %}
+            {% endwith %}
+        </div>
+    {% endif %}
+
+    {% if no_results_secondary_links %}
+        <div class="btn-list container-btn-secondary">
+            {% for link in no_results_secondary_links %}
+                {% with 'btn btn-default btn-sm' as link_classes %}
+                    {% include 'navigation/generic_subnavigation.html' %}
+                {% endwith %}
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>

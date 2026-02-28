@@ -1,0 +1,101 @@
+{% extends 'appearance/base_plain.html' %}
+
+{% load i18n %}
+{% load static %}
+
+{% load appearance_tags %}
+{% load common_tags %}
+{% load smart_settings_tags %}
+
+{% block base_title %}{% trans 'Login' %}{% endblock %}
+
+{% block project_name %}{% endblock %}
+
+{% block content_plain %}
+    {% appearance_app_templates template_name='login_content' %}
+
+    <div class="theme-login-layout">
+        <aside class="theme-login-visual">
+            <div class="theme-login-visual-overlay"></div>
+            <div class="theme-login-visual-content">
+                <span class="theme-login-kicker">Celerite GED</span>
+                <h1>{% trans "Pilotez vos documents avec clarté." %}</h1>
+                <p>
+                    {% trans "Centralisez, recherchez et sécurisez vos dossiers dans un environnement professionnel pensé pour vos équipes." %}
+                </p>
+                <div class="theme-login-visual-cards" aria-hidden="true">
+                    <div class="theme-login-visual-card">
+                        <i class="fa fa-file-alt"></i>
+                        <span>{% trans "Classement intelligent" %}</span>
+                    </div>
+                    <div class="theme-login-visual-card">
+                        <i class="fa fa-shield-alt"></i>
+                        <span>{% trans "Accès sécurisé" %}</span>
+                    </div>
+                </div>
+
+                <div class="theme-login-illustration-wrap" aria-hidden="true">
+                    <img alt="" class="theme-login-illustration" src="{% static 'theme_custom/img/login-illustration.svg' %}" />
+                </div>
+            </div>
+        </aside>
+
+        <section class="theme-login-form-column">
+            <div class="theme-login-form-card">
+                <div class="theme-login-form-head">
+                    <h2>{% trans 'Connexion' %}</h2>
+                    <p>{% trans 'Accédez à votre espace documentaire.' %}</p>
+                </div>
+
+                <div class="theme-login-form-body">
+                    <div class="content login">
+                        <form action="." method="post" class="form login" novalidate>
+                            {% csrf_token %}
+                            <div class="group wat-cf">
+                                {{ wizard.management_form }}
+
+                                {% if wizard.form.forms %}
+                                    {{ wizard.form.management_form }}
+
+                                    {% with wizard.form as form %}
+                                    {% with 'true' as form_display_mode_table %}
+                                        {% include 'appearance/generic_form_instance.html' %}
+                                    {% endwith %}
+                                    {% endwith %}
+                                {% else %}
+                                    {% if wizard.form %}
+                                        {% with wizard.form as form %}
+                                            {% include 'appearance/generic_form_instance.html' %}
+                                        {% endwith %}
+                                    {% else %}
+                                        {% include 'appearance/generic_form_instance.html' %}
+                                    {% endif %}
+                                {% endif %}
+
+                                <input type="hidden" name="next" value="{{ next|escape }}" />
+
+                                <div class="form-group theme-login-submit-wrap">
+                                    <button class="btn btn-primary btn-hotkey-default btn-block theme-login-submit" name="{% if form.prefix %}{{ form.prefix }}-submit{% else %}submit{% endif %}" type="submit">
+                                        {% if submit_icon %}
+                                            {{ submit_icon.render }}
+                                        {% else %}
+                                            <i class="fa fa-sign-in-alt"></i>
+                                        {% endif %}
+                                        {% if submit_label %}{{ submit_label }}{% else %}{% trans 'Se connecter' %}{% endif %}
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+
+                        {% smart_setting global_name="AUTHENTICATION_DISABLE_PASSWORD_RESET" as setting_disable_password_reset %}
+                        {% if not setting_disable_password_reset %}
+                            <div class="theme-login-forgot">
+                                <a href="{% url 'authentication:password_reset_view' %}">{% trans 'Mot de passe oublié ?' %}</a>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+{% endblock %}

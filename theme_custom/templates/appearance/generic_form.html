@@ -1,0 +1,27 @@
+{% extends 'appearance/base.html' %}
+
+{% load views_tags %}
+
+{% block title %}{% include 'appearance/partials/form_title.html' with non_html_title=True %}{% endblock %}
+{% block content %}
+    <div class="theme-page-shell theme-form-shell">
+        {% if form %}
+            {% with '' as title %}
+                {% include 'appearance/generic_form_subtemplate.html' %}
+            {% endwith %}
+        {% endif %}
+
+        <div class="row theme-subtemplates-row">
+            {% for subtemplate in subtemplates_list %}
+                {% if subtemplate.column_class %}
+                    <div class="{{ subtemplate.column_class }} theme-subtemplate-column">
+                {% else %}
+                    <div class="col-xs-12 theme-subtemplate-column">
+                {% endif %}
+                    {% views_render_subtemplate subtemplate.name subtemplate.context as rendered_subtemplate %}
+                    {{ rendered_subtemplate }}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}

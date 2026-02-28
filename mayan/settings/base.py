@@ -15,6 +15,9 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/3.2/howto/deployment/checklist/
 
+# Instance branding default for local deployments.
+os.environ.setdefault('MAYAN_COMMON_PROJECT_TITLE', 'Celerite GED')
+
 setting_namespace = SettingNamespaceSingleton(global_symbol_table=globals())
 if 'revertsettings' in sys.argv:
     setting_namespace.update_globals(only_critical=True)
@@ -40,7 +43,15 @@ else:
 
 # Application definition
 
-INSTALLED_APPS = (
+THEME_CUSTOM_ENABLED = os.environ.get(
+    'MAYAN_THEME_CUSTOM_ENABLED', 'true'
+).lower() in ('1', 'true', 'yes', 'on')
+
+INSTALLED_APPS = ((
+    # Custom theme app. Keep before Mayan apps to allow template/static
+    # overriding without modifying core templates.
+    'theme_custom',
+) if THEME_CUSTOM_ENABLED else tuple()) + (
     # Placed at the top so it can preload all events defined by apps.
     'mayan.apps.events',
     # Placed at the top so it can override any template.
@@ -143,6 +154,11 @@ MIDDLEWARE = (
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'mayan.apps.locales.middleware.locales.UserLocaleProfileMiddleware',
+    # Keep French active even if user/session locale was previously English.
+    *(
+        ('theme_custom.middleware.ForceFrenchMiddleware',)
+        if THEME_CUSTOM_ENABLED else tuple()
+    ),
     'mayan.apps.authentication.middleware.impersonate.ImpersonateMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
@@ -195,7 +211,7 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/3.2/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'fr'
 
 TIME_ZONE = 'UTC'
 
@@ -204,6 +220,10 @@ USE_I18N = True
 USE_L10N = True
 
 USE_TZ = True
+
+LOCALE_PATHS = (
+    os.path.abspath(os.path.join(BASE_DIR, '..', 'theme_custom', 'locale')),
+)
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/3.2/howto/static-files/

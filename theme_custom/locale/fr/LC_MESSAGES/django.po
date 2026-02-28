@@ -1,0 +1,56 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Celerite GED\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-02-28 00:00+0000\n"
+"PO-Revision-Date: 2026-02-28 00:00+0000\n"
+"Last-Translator: Local Override\n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Recently accessed"
+msgstr "Récemment consultés"
+
+msgid "Recently created"
+msgstr "Récemment créés"
+
+msgid "Favorites"
+msgstr "Favoris"
+
+msgid "All documents"
+msgstr "Tous les documents"
+
+msgid "Trash can"
+msgstr "Corbeille"
+
+msgid "Duplicated documents"
+msgstr "Documents dupliqués"
+
+msgid "Setup items"
+msgstr "Éléments de configuration"
+
+msgid "Tools"
+msgstr "Outils"
+
+msgid "No setup options available."
+msgstr "Aucune option de configuration disponible."
+
+msgid ""
+"Every uploaded document must be assigned a document type, it is the basic "
+"way Mayan EDMS categorizes documents."
+msgstr ""
+"Chaque document transféré doit être associé à un type de document ; c'est "
+"la méthode de base utilisée par Celerite GED pour catégoriser les documents."
+
+msgid ""
+"Document sources are the way in which new documents are feed to Mayan EDMS, "
+"create at least a web form source to be able to upload documents from a "
+"browser."
+msgstr ""
+"Les sources de documents sont les moyens d'intégrer de nouveaux documents "
+"dans Celerite GED ; créez au moins une source de type formulaire web pour "
+"téléverser des documents depuis le navigateur."

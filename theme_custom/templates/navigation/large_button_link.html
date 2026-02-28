@@ -1,0 +1,14 @@
+{% load appearance_tags %}
+
+<div class="{% if div_class %}{{ div_class }}{% else %}col-xs-12 col-sm-6 col-md-4 col-lg-3{% endif %}">
+    <a class="btn btn-primary btn-lg btn-block theme-setup-tile {% if 'new_window' in link.tags %}new_window{% endif %}" href="{{ link.url }}">
+        <span class="theme-link-icon" aria-hidden="true">
+            {% if link.icon %}
+                {% appearance_icon_render link.icon enable_shadow=False %}
+            {% else %}
+                <i class="fa fa-toolbox"></i>
+            {% endif %}
+        </span>
+        <span class="theme-link-text">{{ link.text }}</span>
+    </a>
+</div>

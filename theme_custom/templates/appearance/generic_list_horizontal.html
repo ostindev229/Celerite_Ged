@@ -1,0 +1,66 @@
+{% extends 'appearance/base.html' %}
+
+{% load i18n %}
+{% load static %}
+
+{% load navigation_tags %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+    {% with request.resolver_match.view_name as current_view_name %}
+    <div class="theme-page-shell theme-horizontal-shell {% if current_view_name == 'common:tools_list' %}theme-tools-shell{% endif %}">
+        <div class="theme-horizontal-header">
+            {% if current_view_name == 'common:tools_list' %}
+                <span class="theme-tools-kicker">{% trans 'Maintenance' %}</span>
+            {% endif %}
+            <h2 class="theme-horizontal-title {% if current_view_name == 'common:tools_list' %}theme-tools-title{% endif %}">{{ title }}</h2>
+            {% if subtitle %}
+                <p class="theme-horizontal-subtitle {% if current_view_name == 'common:tools_list' %}theme-tools-subtitle{% endif %}">{{ subtitle }}</p>
+            {% endif %}
+        </div>
+
+        {% if current_view_name == 'common:tools_list' %}
+            <div class="theme-tools-strip">
+                <div class="theme-tools-strip-item">
+                    <i class="fa fa-cogs"></i>
+                    <span>{% trans 'Opérations système' %}</span>
+                </div>
+                <div class="theme-tools-strip-item">
+                    <i class="fa fa-shield-alt"></i>
+                    <span>{% trans 'Actions sensibles' %}</span>
+                </div>
+                <div class="theme-tools-strip-item">
+                    <i class="fa fa-database"></i>
+                    <span>{% trans 'Maintenance des données' %}</span>
+                </div>
+            </div>
+        {% endif %}
+
+        <div class="well center-block theme-horizontal-well {% if current_view_name == 'common:tools_list' %}theme-tools-well{% endif %}">
+            <div class="row theme-horizontal-grid">
+                {% with 'navigation/large_button_link.html' as link_template %}
+                    {% for menu_results in resolved_links %}
+                        {% with menu_results.links as object_navigation_links %}
+                            {% include 'navigation/generic_navigation.html' %}
+                        {% endwith %}
+                    {% empty %}
+                        <p class="text-center">
+                            {% include 'appearance/partials/no_results.html' %}
+                        </p>
+                    {% endfor %}
+                {% endwith %}
+            </div>
+        </div>
+    </div>
+    {% endwith %}
+{% endblock %}
+
+
+{% block javascript %}
+    <script type="text/javascript">
+        $(function() {
+            $('.theme-setup-tile').matchHeight();
+        });
+    </script>
+{% endblock %}
